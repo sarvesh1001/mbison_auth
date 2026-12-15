@@ -1,0 +1,28 @@
+# Env
+.env
+.env.*
+!.env.example
+
+# Build
+bin/
+dist/
+tmp/
+
+# Test
+*.test
+*.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+# Generated
+migrations_up.txt
+combined_migrations.txtlogs/
