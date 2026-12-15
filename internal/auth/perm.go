@@ -66,11 +66,15 @@ const (
 	PermStoreDeviceRevoke   Mask = 1 << 51
 	PermStoreSettingsView   Mask = 1 << 52
 	PermStoreSettingsManage Mask = 1 << 53
+	PermStoreBOMView          Mask = 1 << 54
+	PermStoreBOMManage        Mask = 1 << 55
+	PermStoreProductionManage Mask = 1 << 56
+	PermStoreProductionResolve Mask = 1 << 57
 )
 
 const (
 	MaskNone        Mask = 0
-	MaskAll         Mask = (1 << 54) - 1
+	MaskAll         Mask = (1 << 58) - 1
 	MaskPlatformAll Mask = (1 << 15) - 1
 	MaskStoreAll    Mask = MaskAll &^ MaskPlatformAll
 )
@@ -109,6 +113,8 @@ var permByName = map[string]Mask{
 	"store.user.view": PermStoreUserView, "store.user.manage": PermStoreUserManage,
 	"store.device.view": PermStoreDeviceView, "store.device.revoke": PermStoreDeviceRevoke,
 	"store.settings.view": PermStoreSettingsView, "store.settings.manage": PermStoreSettingsManage,
+	"store.bom.view": PermStoreBOMView, "store.bom.manage": PermStoreBOMManage,
+	"store.production.manage": PermStoreProductionManage, "store.production.resolve": PermStoreProductionResolve,
 }
 
 func PermFromName(name string) (Mask, bool) { m, ok := permByName[name]; return m, ok }
